@@ -14,7 +14,8 @@ fi
 
 # Install psutil
 echo "Installing Python dependency: psutil..."
-pip3 install psutil
+sudo apt install python3-psutil
+#pip3 install psutil
 
 # Copy script and configuration files to /root
 echo "Copying script and configuration files..."
