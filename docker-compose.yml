@@ -1,0 +1,18 @@
+services:
+  cpu_maintainer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cpu_maintainer
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
+      - CONFIG_FILE=/app/cpu_maintainer.conf
+      - LOG_FILE=/var/log/cpu_maintainer.log
+    volumes:
+      - ./cpu_maintainer.conf:/app/cpu_maintainer.conf:ro
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
